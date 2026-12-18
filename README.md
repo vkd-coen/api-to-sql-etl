@@ -15,3 +15,9 @@ A beginner ETL pipeline in Python that extracts data from a REST API, transforms
 
 ## Tech stack
 Python, requests, pandas, SQLite
+
+## Run with Docker
+docker build -t api-to-sql-etl .
+docker run --rm -v "${PWD}/data:/data" api-to-sql-etl
+
+The database is written to `data/ETL_pipeline.db` on the host.

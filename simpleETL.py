@@ -1,4 +1,6 @@
 import requests
+import os
+
 # --------------- 1st Part: Extract Data ---------------
 def extract_data(api_url):
     response = requests.get(api_url)
@@ -28,7 +30,7 @@ def transform_data(raw_json_data):
 
 # --------------- 3rd Part: Load Data ---------------
 import sqlite3 
-def load_data(dataFrame, db="ETL_pipeline.db", table_name="cleaned_tables"):
+def load_data(dataFrame, db=os.environ.get("DB_PATH", "ETL_pipeline.db"), table_name="cleaned_tables"):
     conn = sqlite3.connect(db)
     dataFrame.to_sql(table_name, conn, if_exists ='replace', index=False)
     conn.close()
